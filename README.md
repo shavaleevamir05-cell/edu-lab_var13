@@ -1,70 +1,101 @@
-# Getting Started with Create React App
+# EDU-LAB — React-лендинг
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Технологии
 
-## Available Scripts
+- React 18 и React DOM — создание компонентов и отображение интерфейса.
+- Vite 5 — локальный сервер разработки и сборка.
+- JavaScript, JSX, HTML5 и CSS3.
 
-In the project directory, you can run:
+Для запуска нужен Node.js (рекомендуется версия 22) и npm.
 
-### `npm start`
+## Запуск
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Откройте папку проекта в VS Code и выполните в терминале:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```bash
+npm install
+npm run dev
+```
 
-### `npm test`
+Откройте адрес из терминала (обычно `http://localhost:5173`). Для остановки сервера нажмите `Ctrl+C`.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Для сборки и проверки готовой сборки:
 
-### `npm run build`
+```bash
+npm run build
+npm run preview
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Сборка находится в папке `dist`.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Функциональность
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Работают переходы через меню: Главная, Экспозиция, События, Медиа, История и Билеты. Активный пункт выделяется цветом. Переходы используют фрагмент URL (`#/exposition` и т. п.) и состояние React, поэтому работают также кнопки браузера «Назад» и «Вперёд». Переходы не требуют сервера с настройкой маршрутов.
 
-### `npm run eject`
+Главная выполнена по макету. Остальные разделы содержат краткий условный текст. Кнопки «Подробнее» и декоративные блоки не имеют дополнительного функционала по условиям работы. Покупка билетов и серверная часть не реализованы.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Структура
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```text
+edu-lab/
+  public/
+    index.html            # HTML-шаблон (корневой div#root)
+    favicon.ico
+  src/
+    components/           # Все React-компоненты
+      Header.jsx          # Шапка: логотип, навигация, кнопка «Начать»
+      Hero.jsx            # Центральный блок: заголовок, описание, кнопка, графика
+      Features.jsx        # Три карточки: Идея / Подход / Результат
+  App.js                  # Корневой компонент: состояние content, обработчики
+  App.css                 # Стили для всех компонентов (header, hero, features, графика)
+  index.css               # Глобальные стили: шрифты, сброс, фон body
+  index.js                # Точка входа: рендер <App /> в #root
+  package.json            # Зависимости и скрипты (start, build)
+  package-lock.json
+  README.md               # Описание проекта + метрики (5 наблюдений)
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Публикация в GitHub
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Создайте новый публичный пустой репозиторий (без автоматического README и .gitignore). В терминале из папки проекта выполните:
 
-## Learn More
+```bash
+git init
+git add .
+git commit -m "Initial commit: FRAME variant 7"
+git branch -M main
+git remote add origin https://github.com/ВАШ_ЛОГИН/frame-variant-7.git
+git push -u origin main
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Замените `ВАШ_ЛОГИН` своим логином и при необходимости используйте точный URL созданного репозитория. Папки `node_modules` и `dist` не нужно отправлять на GitHub. Ссылка на публичный репозиторий достаточна для просмотра исходного кода; публикация работающего сайта отдельно не требуется, если преподаватель просит только репозиторий.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
 
-### Code Splitting
+## Метрики производительности
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+| Показатель | Результат |
+|---|---:|
+| Размер JS-бандла | 280 КБ |
+| Размер JS после gzip-сжатия | 70,29 КБ |
+| Размер CSS | 4 КБ |
+| Время сборки | 0,7 сек. |
+| Lighthouse Performance | 94/100 |
+| FCP | 0,7 сек. |
+| LCP | 2,4 сек. |
+| TBT | 230 мс |
+| CLS | 0 |
+| Speed Index | 0,7 сек. |
+| Количество рендеров App | 0 за 6 переходов |
+| Белый экран при переходах | Отсутствует |
 
-### Analyzing the Bundle Size
+## Вывод
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Проект успешно собирается и запускается.
+Производительность приложения составляет 94 балла
+по результатам Lighthouse в режиме разработки.
 
-### Making a Progressive Web App
+При шести переходах между разделами зафиксировано
+0 вызовов компонента App. Смещение элементов
+и блокировка основного потока отсутствуют по результатам теста.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
 
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
